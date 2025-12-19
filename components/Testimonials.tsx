@@ -204,7 +204,7 @@ export default function Testimonials() {
 
                 {/* Texto do Depoimento */}
                 <p className="text-gray-700 mb-8 leading-relaxed text-center">
-                  "{testimonial.text}"
+                  &quot;{testimonial.text}&quot;
                 </p>
 
                 {/* Info do Cliente - Centralizada */}

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 /**
@@ -47,9 +48,11 @@ function FunctionalityItem({ functionality: func }: FunctionalityItemProps) {
           ) : (
             /* Real Image - Sem bordas e tamanho natural */
             <div className={`flex justify-center ${func.imageBg || ''}`}>
-              <img
+              <Image
                 src={func.image}
                 alt={func.imageAlt}
+                width={1200}
+                height={600}
                 className="w-full h-auto object-contain max-h-[600px]"
               />
             </div>

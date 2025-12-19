@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 
 /**
  * Componente Hero - Seção principal da página inicial
@@ -54,9 +55,11 @@ export default function Hero() {
           <div className="w-full md:w-1/2 relative h-auto flex items-center justify-center py-4 md:py-0">
             {/* Imagem do Profissional */}
             <div className="relative flex items-center justify-center w-full">
-              <img
+              <Image
                 src="/images/medico1.png"
                 alt="Profissional de saúde"
+                width={900}
+                height={1200}
                 className="w-full h-auto object-contain max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl"
               />
             </div>
