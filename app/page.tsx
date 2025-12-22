@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import SectionDivider from '@/components/SectionDivider'
 import FunctionalitiesSection from '@/components/FunctionalitiesSection'
 import Features from '@/components/Features'
 import Testimonials from '@/components/Testimonials'
@@ -25,6 +26,9 @@ export default function Home() {
 
       {/* Seção Hero */}
       <Hero />
+
+      {/* Divisor com seta */}
+      <SectionDivider />
 
       {/* Seção de Funcionalidades Detalhadas */}
       <FunctionalitiesSection />

@@ -116,18 +116,17 @@ export default function Features() {
   ]
 
   return (
-    <section className="py-24 bg-white" id="recursos">
+    <section className="py-16 md:py-20 lg:py-32 bg-gradient-to-b from-white via-blue-50/30 to-white" id="recursos">
       <div className="container-custom">
         {/* Título da Seção */}
         <div
           ref={titleRef}
-          className={`text-center mb-20 scroll-animate ${titleVisible ? 'animate-fadeInUp' : ''}`}
+          className={`text-center mb-12 md:mb-16 lg:mb-24 scroll-animate ${titleVisible ? 'animate-fadeInUp' : ''}`}
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
-            Recursos Completos para sua{' '}
-            <span className="text-primary">Clínica</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#3b82f6] bg-clip-text text-transparent mb-4 md:mb-6 leading-tight" style={{ WebkitTextFillColor: 'transparent', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>
+            Recursos Completos para sua Clínica
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl text-gray-700 max-w-4xl mx-auto font-medium">
             Tudo que você precisa para gerenciar sua clínica de forma eficiente, em um único sistema
           </p>
         </div>
@@ -135,50 +134,56 @@ export default function Features() {
         {/* Grid de Features */}
         <div
           ref={gridRef}
-          className={`grid md:grid-cols-2 lg:grid-cols-3 gap-8 scroll-animate ${gridVisible ? 'animate-fadeInUp' : ''}`}
+          className={`grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 scroll-animate ${gridVisible ? 'animate-fadeInUp' : ''}`}
         >
           {features.map((feature) => (
             <div
               key={feature.id}
-              className="bg-gray-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100"
+              className="group bg-white rounded-3xl p-6 md:p-8 hover:bg-gradient-to-br hover:from-blue-50 hover:to-white shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-2 border-gray-100 hover:border-primary/50 overflow-hidden relative"
             >
-              {/* Ícone */}
-              <div className="text-primary mb-6">
-                {feature.icon}
+              {/* Elemento decorativo de fundo */}
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-primary/30 to-blue-400/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-gradient-to-tr from-primary/20 to-blue-300/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              {/* Ícone com Badge */}
+              <div className="relative z-10 mb-6 inline-block">
+                <div className="p-5 bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#1e40af] rounded-2xl text-white shadow-xl group-hover:shadow-2xl group-hover:scale-110 transition-all duration-500">
+                  {feature.icon}
+                </div>
               </div>
 
               {/* Título */}
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+              <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-800 mb-3 md:mb-4 group-hover:text-primary transition-colors relative z-10">
                 {feature.title}
               </h3>
 
               {/* Descrição */}
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-600 text-base md:text-lg mb-5 md:mb-6 leading-relaxed relative z-10 font-medium">
                 {feature.description}
               </p>
 
               {/* Lista de Benefícios */}
-              <ul className="space-y-3">
+              <ul className="space-y-3 mb-6 relative z-10">
                 {feature.benefits.map((benefit, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <li key={index} className="flex items-start gap-3">
+                    <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5 group-hover:scale-125 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span className="text-gray-700 text-sm">{benefit}</span>
+                    <span className="text-gray-700 text-sm md:text-base leading-relaxed">{benefit}</span>
                   </li>
                 ))}
               </ul>
 
               {/* Link para saber mais */}
-              <div className="mt-6 pt-6 border-t border-gray-100">
+              <div className="pt-6 border-t border-gray-200 group-hover:border-primary/30 transition-colors relative z-10">
                 <a
                   href={`https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre o recurso de ${feature.title} do DotClinic.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary font-semibold hover:text-secondary transition-colors flex items-center gap-2"
+                  className="text-primary font-bold hover:text-blue-700 transition-colors flex items-center gap-2 group-hover:gap-4 text-sm md:text-base"
                 >
                   Conheça todos os recursos
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </a>
@@ -188,22 +193,28 @@ export default function Features() {
         </div>
 
         {/* CTA Section */}
-        <div className="mt-20 text-center">
-          <div className="bg-gradient-to-br from-primary/20 to-primary/10 rounded-3xl p-12 border border-primary/30">
-            <h3 className="text-3xl font-bold mb-4 text-gray-800">
-              Pronto para transformar sua clínica?
-            </h3>
-            <p className="text-xl mb-8 text-gray-700">
-              Solicite uma demonstração gratuita e veja como o DotClinic pode ajudar
-            </p>
-            <a
-              href="https://wa.me/5511999999999?text=Olá! Gostaria de solicitar uma demonstração gratuita do DotClinic."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-10 py-4 bg-primary text-white rounded-full hover:bg-opacity-90 transition-all font-semibold text-lg shadow-lg hover:shadow-xl hover:scale-105 transform"
-            >
-              Solicitar Demonstração Gratuita
-            </a>
+        <div className="mt-16 md:mt-20 lg:mt-28 text-center">
+          <div className="bg-gradient-to-br from-primary/10 via-blue-50 to-primary/5 rounded-3xl md:rounded-[2.5rem] p-8 md:p-12 lg:p-16 border-2 border-primary/20 shadow-xl relative overflow-hidden">
+            {/* Elementos decorativos */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/20 to-transparent rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-blue-400/20 to-transparent rounded-full blur-2xl" />
+
+            <div className="relative z-10">
+              <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#3b82f6] bg-clip-text text-transparent" style={{ WebkitTextFillColor: 'transparent', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>
+                Pronto para transformar sua clínica?
+              </h3>
+              <p className="text-lg md:text-xl lg:text-2xl mb-8 md:mb-10 text-gray-700 max-w-3xl mx-auto font-medium">
+                Fale com nossa equipe e descubra como o DotClinic pode transformar sua clínica
+              </p>
+              <a
+                href="https://wa.me/5511999999999?text=Olá! Gostaria de conversar sobre o DotClinic."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 md:px-12 lg:px-14 py-4 md:py-5 bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white rounded-full hover:shadow-2xl transition-all font-bold text-base md:text-lg lg:text-xl shadow-xl hover:scale-105 transform duration-300"
+              >
+                Entrar em contato agora
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,95 +1,7 @@
 'use client'
 
-import Image from 'next/image'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-
-/**
- * Componente individual para cada funcionalidade
- */
-interface FunctionalityItemProps {
-  functionality: {
-    id: string
-    icon: React.ReactNode
-    title: string
-    description: string
-    image: string
-    imageAlt: string
-    reverse: boolean
-    imageBg?: string
-  }
-}
-
-function FunctionalityItem({ functionality: func }: FunctionalityItemProps) {
-  const { elementRef, isVisible } = useScrollAnimation()
-
-  // Verifica se é uma imagem placeholder ou real
-  const isPlaceholder = func.image.includes('placeholder')
-
-  return (
-    <div
-      ref={elementRef}
-      className={`scroll-animate ${isVisible ? 'animate-fadeInUp' : ''}`}
-    >
-      <div className={`flex flex-col ${func.reverse ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-6 md:gap-8 lg:gap-12`}>
-        {/* Imagem */}
-        <div className="w-full md:w-1/2">
-          {isPlaceholder ? (
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-primary/5 aspect-video flex items-center justify-center">
-              {/* Placeholder Image */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                    {func.icon}
-                  </div>
-                  <p className="text-gray-500 text-sm">Imagem: {func.image}</p>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Real Image - Sem bordas e tamanho natural */
-            <div className={`flex justify-center ${func.imageBg || ''}`}>
-              <Image
-                src={func.image}
-                alt={func.imageAlt}
-                width={1200}
-                height={600}
-                className="w-full h-auto object-contain max-h-[600px]"
-              />
-            </div>
-          )}
-        </div>
-
-        {/* Conteúdo */}
-        <div className="w-full md:w-1/2">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-14 md:w-16 h-14 md:h-16 rounded-2xl bg-primary text-white flex items-center justify-center flex-shrink-0 text-lg md:text-xl">
-              {func.icon}
-            </div>
-            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800">
-              {func.title}
-            </h3>
-          </div>
-
-          <p className="text-base md:text-lg text-gray-600 leading-relaxed mb-8">
-            {func.description}
-          </p>
-
-          <a
-            href={`https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre ${func.title} do DotClinic.`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 md:px-8 py-3 md:py-4 bg-primary text-white rounded-full hover:bg-opacity-90 transition-all font-semibold text-sm md:text-base shadow-lg hover:shadow-xl hover:scale-105 transform"
-          >
-            Saiba mais sobre {func.title}
-            <svg className="w-4 md:w-5 h-4 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  )
-}
+import FunctionalitiesCarousel from './FunctionalitiesCarousel'
 
 /**
  * Componente FunctionalitiesSection - Seção detalhada de funcionalidades
@@ -110,8 +22,7 @@ export default function FunctionalitiesSection() {
       title: 'Dashboard',
       description: 'Visão completa e em tempo real de todos os indicadores importantes da sua clínica. Acompanhe agendamentos, faturamento, pacientes atendidos e muito mais em gráficos intuitivos.',
       image: '/images/dashbord.png',
-      imageAlt: 'Dashboard do sistema',
-      reverse: false
+      imageAlt: 'Dashboard do sistema'
     },
     {
       id: 'agendas',
@@ -123,8 +34,7 @@ export default function FunctionalitiesSection() {
       title: 'Agendas',
       description: 'Gerencie agendas de múltiplos profissionais em uma única tela. Visualize horários disponíveis, confirme consultas automaticamente e reduza faltas com lembretes via WhatsApp e SMS.',
       image: '/images/agendamento.png',
-      imageAlt: 'Sistema de agendas',
-      reverse: true
+      imageAlt: 'Sistema de agendas'
     },
 
     {
@@ -137,8 +47,7 @@ export default function FunctionalitiesSection() {
       title: 'Prontuários',
       description: 'Prontuário eletrônico completo e personalizável. Registre consultas, prescrições, atestados, exames e procedimentos de forma ágil e segura, com assinatura digital.',
       image: '/images/prontuario.png',
-      imageAlt: 'Prontuário eletrônico',
-      reverse: true
+      imageAlt: 'Prontuário eletrônico'
     },
     {
       id: 'financeiro',
@@ -150,8 +59,7 @@ export default function FunctionalitiesSection() {
       title: 'Financeiro',
       description: 'Controle total das finanças da clínica. Gerencie contas a pagar e receber, visualize fluxo de caixa, emita recibos e notas fiscais, e tenha relatórios financeiros completos.',
       image: '/images/financeiro.png',
-      imageAlt: 'Controle financeiro',
-      reverse: false
+      imageAlt: 'Controle financeiro'
     },
     {
       id: 'comercial',
@@ -163,8 +71,7 @@ export default function FunctionalitiesSection() {
       title: 'Comercial',
       description: 'Gestão comercial completa para sua clínica. Controle orçamentos, planos de tratamento, vendas de produtos e serviços, comissões e muito mais.',
       image: '/images/comercial.png',
-      imageAlt: 'Gestão comercial',
-      reverse: true
+      imageAlt: 'Gestão comercial'
     },
     {
       id: 'relatorios',
@@ -176,33 +83,28 @@ export default function FunctionalitiesSection() {
       title: 'Relatórios',
       description: 'Mais de 50 relatórios gerenciais para análise completa do seu negócio. Acompanhe produtividade, faturamento, inadimplência, satisfação dos pacientes e muito mais.',
       image: '/images/relatorios.png',
-      imageAlt: 'Relatórios gerenciais',
-      reverse: false
+      imageAlt: 'Relatórios gerenciais'
     }
   ]
 
   return (
-    <section className="py-16 md:py-20 lg:py-24 bg-gray-50 px-4 md:px-0" id="funcionalidades">
+    <section className="pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-16 lg:pb-24 bg-gray-50 px-4 md:px-0" id="funcionalidades">
       <div className="container-custom">
         {/* Título da Seção */}
         <div
           ref={titleRef}
           className={`text-center mb-12 md:mb-16 lg:mb-20 scroll-animate ${titleVisible ? 'animate-fadeInUp' : ''}`}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-gray-800 mb-4">
-            Conheça todas as <span className="text-primary">Funcionalidades</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#3b82f6] bg-clip-text text-transparent mb-4 md:mb-6 leading-tight" style={{ WebkitTextFillColor: 'transparent', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>
+            Conheça todas as Funcionalidades
           </h2>
-          <p className="text-base sm:text-lg md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl text-gray-700 max-w-4xl mx-auto font-medium">
             Um sistema completo para gerenciar todos os aspectos da sua clínica
           </p>
         </div>
 
-        {/* Lista de Funcionalidades */}
-        <div className="space-y-16 md:space-y-20 lg:space-y-32">
-          {functionalities.map((func) => (
-            <FunctionalityItem key={func.id} functionality={func} />
-          ))}
-        </div>
+        {/* Lista de Funcionalidades - Carrossel */}
+        <FunctionalitiesCarousel functionalities={functionalities} />
 
         {/* CTA Final */}
         <div className="mt-16 md:mt-20 lg:mt-32 text-center">
@@ -211,15 +113,15 @@ export default function FunctionalitiesSection() {
               Veja o DotClinic em ação
             </h3>
             <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 text-gray-700 max-w-2xl mx-auto">
-              Agende uma demonstração personalizada e descubra como podemos transformar a gestão da sua clínica
+              Fale com nossa equipe e descubra como podemos transformar a gestão da sua clínica
             </p>
             <a
-              href="https://wa.me/5511999999999?text=Olá! Gostaria de agendar uma demonstração completa do DotClinic."
+              href="https://wa.me/5511999999999?text=Olá! Gostaria de conversar com a equipe sobre o DotClinic."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 md:px-8 lg:px-10 py-3 md:py-4 lg:py-4 bg-primary text-white rounded-full hover:bg-opacity-90 transition-all font-semibold text-sm md:text-base lg:text-lg shadow-lg hover:shadow-xl hover:scale-105 transform"
             >
-              Agendar Demonstração Gratuita
+              Falar com nossa equipe
             </a>
           </div>
         </div>
